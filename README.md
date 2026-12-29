@@ -21,3 +21,9 @@ I wired the wheel drivers and servo supply and wrote controls for the ESP32. A W
 ## What we demonstrated
 
 I verified wheel direction and the local command timeout on the assembled rover. The phone detected leaves outdoors, and the team exercised the full collection sequence in its simulator. The next hardware milestone was an integrated outdoor trial measuring successful pickups, missed targets, and obstacle stops. Leon Si built the mobile app. Parth Jairam and Donald Lee worked on the team software, including mapping and navigation. [SOON submission and award](https://devpost.com/software/soon-2026)
+
+## Engineering report and project files
+
+[Engineering report (PDF)](docs/engineering-report.pdf) · [Report source (Markdown)](docs/engineering-report.md)
+
+- [Original project media and mechanical viewer files](media/README.md)
