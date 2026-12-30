@@ -1,6 +1,8 @@
 # Ember | ESP32 rover for clearing dry leaf litter
 
-[Engineering report](docs/engineering-report.pdf) · [Editable CAD and STL](cad/README.md) · [ESP32 source and tests](firmware/README.md) · [3D viewer](https://matthewsakhno.com/ember-wildfire-rover/) · [Full case study](https://matthewsakhno.com/ember-wildfire-rover/) · [Team demo](https://devpost.com/software/soon-2026) · [Portfolio](https://github.com/MatthewSak/engineering-portfolio)
+I built Ember’s Wi-Fi-controlled chassis and pan-and-lift scoop arm for a team prototype exploring wildfire prevention by clearing dry leaf litter.
+
+[Rotate the 3D model](https://matthewsakhno.com/ember-wildfire-rover/#cad) · [Editable CAD and STL](cad/README.md) · [ESP32 firmware](firmware/README.md) · [Engineering report](docs/engineering-report.pdf) · [Team demo](https://devpost.com/software/soon-2026) · [Full case study](https://matthewsakhno.com/ember-wildfire-rover/)
 
 ![The Ember prototype at SOON with its aluminium arm, phone mount and collection bin](https://matthewsakhno.com/portfolio-assets/ember-20261027/ember-demo-1800.webp)
 
@@ -11,6 +13,16 @@
 | **My role** | Mechanical design, fabrication, electronics, and embedded control |
 | **Build** | ESP32 · independent wheel drive · aluminium arm · printed mounts |
 | **Result** | Assembled prototype and separate perception and simulation demos · Best Startup at SOON Fall 2026 |
+
+## Run the host checks
+
+From the repository root, use Bash and a C++17 compiler. The checks exercise command ordering, the wheel timeout, and drive and servo logic without an ESP32.
+
+```bash
+bash firmware/tests/run.sh
+```
+
+[Build the ESP32 sketch](firmware/README.md#build-and-test) · [GitHub Actions results](https://github.com/MatthewSak/ember-wildfire-rover/actions/workflows/host-tests.yml)
 
 ## What I built
 
@@ -76,3 +88,5 @@ Leon Si built the mobile app. Parth Jairam and Donald Lee worked on the team sof
 - [Editable STEP and print meshes](cad/README.md)
 - [ESP32 bench-controller source and tests](firmware/README.md)
 - [Original project media and mechanical viewer files](media/README.md)
+
+[All projects](https://github.com/MatthewSak/engineering-portfolio)
