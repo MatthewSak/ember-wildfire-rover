@@ -46,8 +46,6 @@ The drawing shows the early integration CAD. Material colors follow the prototyp
 
 <img src="docs/diagrams/hardware-control-architecture.png" width="634" alt="The Wi-Fi dashboard jogs the ESP32 manual controller. It drives wheel and pan-and-lift servo channels. The deck-mounted phone feeds team perception and navigation.">
 
-[Editable diagram source](docs/diagrams/hardware-control-architecture.mmd)
-
 The dashboard drives the hardware used during bring-up. The phone and navigation software are part of the team system.
 
 ## How the wheels stop when commands stop
@@ -55,8 +53,6 @@ The dashboard drives the hardware used during bring-up. The phone and navigation
 I wired the wheel drivers and servo supply and wrote controls for the ESP32. A Wi-Fi dashboard let me jog the wheels and arm independently during bring-up. In the manual test firmware, the ESP32 stopped the wheels locally after 500 ms without a fresh command. Sequence numbers let the controller reject a delayed move that was older than a stop it had already received. [Hardware and controls](https://matthewsakhno.com/ember-wildfire-rover/)
 
 <img src="docs/diagrams/wheel-stop-states.png" width="574" alt="Movement commands start wheel drive. A stop command or 500 ms without a fresh command stops it. A delayed move older than the last stop keeps it stopped.">
-
-[Editable diagram source](docs/diagrams/wheel-stop-states.mmd)
 
 ## What we demonstrated
 
