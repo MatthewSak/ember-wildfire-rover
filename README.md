@@ -1,6 +1,6 @@
 # Ember | ESP32 rover for clearing dry leaf litter
 
-[Engineering report](docs/engineering-report.pdf) · [Mechanical models](media/README.md) · [Full case study](https://matthewsakhno.com/ember-wildfire-rover/) · [Team demo](https://devpost.com/software/soon-2026) · [Portfolio](https://github.com/MatthewSak/engineering-portfolio)
+[Engineering report](docs/engineering-report.pdf) · [Editable CAD and STL](cad/README.md) · [ESP32 source and tests](firmware/README.md) · [3D viewer](https://matthewsakhno.com/ember-wildfire-rover/) · [Full case study](https://matthewsakhno.com/ember-wildfire-rover/) · [Team demo](https://devpost.com/software/soon-2026) · [Portfolio](https://github.com/MatthewSak/engineering-portfolio)
 
 ![The Ember prototype at SOON with its aluminium arm, phone mount and collection bin](https://matthewsakhno.com/portfolio-assets/ember-20261027/ember-demo-1800.webp)
 
@@ -17,6 +17,32 @@
 The immediate problem was getting a scoop close enough to the ground to capture loose leaves. I built a bearing-supported rotating base and a lifting arm that could reach past the wheels and turn toward the collection bin. A direct-mounted scoop reduced the number of printed joints I needed to align.
 
 ![The assembled Ember rover on grass with the aluminium arm extended in front of the collection bin](https://matthewsakhno.com/portfolio-assets/ember-20261027/ember-outdoors.webp)
+
+## Building the prototype at SOON
+
+We made trips to Home Depot and a local RC shop during the build. We found wheels locally before the shop closed and used the Aurora library to print replacement parts. I designed a flat printed bracket to mount a purchased phone holder on the wooden deck and revised the bracket for a faster print.
+
+I checked the wheel direction with the rover lifted and used a multimeter to confirm that the PWM driver input changed when I held a dashboard command. The manual controller let me debug the chassis and arm independently while the team integrated navigation.
+
+## Mechanical layout
+
+![Labeled rover CAD showing the collection bin, pan and lift mechanism, aluminum arm, scoop and wheels](media/ember-mechanical-layout-en.webp)
+
+The drawing shows the early integration CAD. Material colors follow the prototype photos. [Rotate the interactive model](https://matthewsakhno.com/ember-wildfire-rover/#cad).
+
+## Hardware and control architecture
+
+```mermaid
+flowchart LR
+    Browser["Bench Wi-Fi dashboard"] -->|"Jog commands"| MCU["ESP32 manual controller"]
+    MCU -->|"Wheel PWM"| Wheels["Left and right motor drivers"]
+    Wheels --> Drive["Rover wheels"]
+    MCU -->|"Servo PWM"| Servos["Pan and lift servos"]
+    Servos --> Arm["Bearing-supported aluminium scoop arm"]
+    Phone["Phone on deck mount"] --> Maps["Team perception and navigation"]
+```
+
+The dashboard drives the hardware used during bring-up. The phone and navigation software are part of the team system.
 
 ## How the wheels stop when commands stop
 
@@ -47,4 +73,6 @@ Leon Si built the mobile app. Parth Jairam and Donald Lee worked on the team sof
 
 [Engineering report (PDF)](docs/engineering-report.pdf) · [Report source (Markdown)](docs/engineering-report.md)
 
+- [Editable STEP and print meshes](cad/README.md)
+- [ESP32 bench-controller source and tests](firmware/README.md)
 - [Original project media and mechanical viewer files](media/README.md)
