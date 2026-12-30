@@ -71,7 +71,7 @@ Leon Si built the mobile app. Parth Jairam and Donald Lee worked on the team sof
 
 ## Engineering report and project files
 
-[Engineering report (PDF)](docs/engineering-report.pdf) · [Report source (Markdown)](docs/engineering-report.md)
+[Engineering report (PDF)](docs/engineering-report.pdf) · [LaTeX source](docs/engineering-report.tex)
 
 - [Editable STEP and print meshes](cad/README.md)
 - [ESP32 bench-controller source and tests](firmware/README.md)

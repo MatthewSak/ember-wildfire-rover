@@ -13,4 +13,4 @@ This folder contains the project’s STEP geometry and selected print meshes. Op
 
 Pick the mount that matches your arm. The two scoop assemblies represent alternatives. Reference assemblies are intended for inspection. Use the individual meshes for printing.
 
-[Rotate the model in the browser](https://matthewsakhno.com/ember-wildfire-rover/) · [Engineering report](../docs/engineering-report.md)
+[Rotate the model in the browser](https://matthewsakhno.com/ember-wildfire-rover/) · [Engineering report](../docs/engineering-report.pdf)

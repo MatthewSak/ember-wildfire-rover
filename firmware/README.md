@@ -19,4 +19,4 @@ I checked the wheel direction with the rover lifted and used a multimeter to see
 
 This is the manual bench controller. Confirm pin assignments, polarity and power wiring on your build before enabling the motors. Servo position values are pulse commands. The tests do not measure arm angle or verify autonomous outdoor leaf pickup.
 
-[Hardware and software case study](https://matthewsakhno.com/ember-wildfire-rover/) · [Engineering report](../docs/engineering-report.md)
+[Hardware and software case study](https://matthewsakhno.com/ember-wildfire-rover/) · [Engineering report](../docs/engineering-report.pdf)

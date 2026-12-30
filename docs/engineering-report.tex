@@ -1,0 +1,111 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=22mm,bottom=21mm,left=22mm,right=22mm]{geometry}
+\usepackage{XCharter}
+\usepackage{xcolor,graphicx,tabularx,booktabs,tikz}
+\usepackage{titlesec,enumitem,needspace,fancyhdr,hyperref}
+\usetikzlibrary{positioning,arrows.meta}
+
+\definecolor{ink}{HTML}{1B2837}
+\definecolor{accent}{HTML}{106067}
+\definecolor{muted}{HTML}{506170}
+\definecolor{rulegray}{HTML}{C5D1D6}
+\definecolor{panel}{HTML}{F0F6F6}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdfauthor={Matthew Sakhno}}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.05}
+\raggedbottom
+\setlist{topsep=2pt,itemsep=2pt,parsep=0pt,leftmargin=1.6em}
+\titleformat{\section}{\normalfont\sffamily\bfseries\large\color{accent}}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\sffamily\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{2pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\footnotesize\sffamily\textcolor{muted}{Matthew Sakhno \enspace / \enspace Engineering report}}
+\fancyfoot[R]{\footnotesize\sffamily\textcolor{muted}{\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\newcommand{\reportheading}[1]{%
+  \noindent{\small\sffamily\bfseries\color{accent} ENGINEERING REPORT}\par\vspace{4pt}
+  {\raggedright\fontsize{23}{27}\selectfont\bfseries #1\par}\vspace{4pt}
+  {\small\sffamily\href{https://matthewsakhno.com/}{Matthew Sakhno}}\par
+  \vspace{4pt}{\color{rulegray}\hrule height 0.6pt}\vspace{8pt}}
+
+% Diagram boxes use the same labels and directions as the published report.
+\tikzset{component/.style={draw=accent,fill=panel,rounded corners=3pt,
+      minimum height=11mm,text width=27mm,align=center,inner sep=2mm,font=\small\sffamily},
+    cable/.style={draw=accent,thick,-{Stealth}},
+    edgecaption/.style={font=\scriptsize\sffamily,text=muted,align=center,fill=white,inner sep=1pt}}
+\hypersetup{pdftitle={Ember rover engineering report}}
+\begin{document}
+\reportheading{Ember rover}
+
+Matthew Sakhno designed and fabricated the rover, wired the controls, and wrote the ESP32 firmware for his hardware work. Leon Si built the mobile app. Parth Jairam and Donald Lee contributed to the team software, including mapping and navigation. Ember won Best Startup at SOON Fall 2026. \href{https://matthewsakhno.com/ember-wildfire-rover/}{Published build log} · \href{https://devpost.com/software/soon-2026}{Team submission}
+
+\Needspace{3\baselineskip}\section*{Design problem}
+
+The team wanted to test whether a small vehicle could collect dry leaves near buildings. A phone supplied perception and motion tracking. The physical rover needed to reach a low pile in front of its wheels, close a scoop, then turn the scoop toward a rear bin. My work focused on the mechanical and electrical interfaces that make those actions possible. \href{https://matthewsakhno.com/ember-wildfire-rover/}{Project scope}
+
+\Needspace{3\baselineskip}\section*{Mechanical architecture}
+
+{\small\renewcommand{\arraystretch}{1.27}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}YY@{}}
+\toprule
+\textbf{Component} & \textbf{Purpose} & \textbf{Engineering decision} \\
+\midrule
+Pan-and-lift base & Turn and raise the arm & A bearing supports the rotating shaft. Separate servos turn the shaft and lift the arm. \\
+Aluminium arm & Reach the ground in front of the wheels and turn toward the rear bin & A square tube forms the main arm member. Printed supports locate the drive and lift components. \\
+Direct-mounted closing scoop & Collect loose leaves and carry them to the bin & Clamping the scoop to the square tube reduced the number of printed interfaces and joints to align. \\
+Phone mount and bin & Keep perception above the chassis while carrying the collected material & The assembled layout places the phone above the drive base and the bin behind the rotating arm. \\
+\bottomrule
+\end{tabularx}}
+
+
+I modeled an articulated elbow and the simpler direct scoop mount. The original CAD views show the choices made during design, and the outdoor build photo shows the assembled prototype. The \href{https://github.com/MatthewSak/ember-wildfire-rover/tree/main/media}{pan-and-lift and direct scoop meshes} are the published visual models. Each browser view uses its own display scale. \href{https://matthewsakhno.com/ember-wildfire-rover/}{CAD and prototype views}
+
+\Needspace{3\baselineskip}\section*{Embedded control and fault handling}
+
+I wired independent left and right wheel control and separate servo outputs around the ESP32. A Wi-Fi dashboard let me jog those outputs while the phone navigation was being integrated. This made a reversed wheel or loose connection a local hardware check. \href{https://matthewsakhno.com/ember-wildfire-rover/}{Control bring-up}
+
+In my manual test firmware, fresh commands had a 500 ms timeout. The ESP32 stopped the wheels when the timeout elapsed. Sequence numbers let the controller reject a delayed move that followed a newer stop. The team’s Bluetooth wheel controller also enforced a local timeout. The phone’s autopilot handled loss of pose or depth independently. \href{https://matthewsakhno.com/ember-wildfire-rover/}{Published fault-handling notes}
+
+\clearpage
+
+\Needspace{3\baselineskip}\section*{Perception, navigation, and test evidence}
+
+At close range a leaf pile can drop below the camera’s view. The team’s iPhone app ran OWL-ViT on-device and combined repeated detections with camera pose and available depth. Persisting a target on a ground map gave the navigation system a location to approach after the pile left the image. \href{https://matthewsakhno.com/ember-leaf-perception-demo/}{Outdoor perception demo}
+
+{\small\renewcommand{\arraystretch}{1.27}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}Y@{}}
+\toprule
+\textbf{Check} & \textbf{Evidence} \\
+\midrule
+Wheel direction and timeout & Checked during bring-up on the assembled rover \\
+Outdoor phone perception & The separate outdoor test showed detections in the iPhone app \\
+Navigation sequence & Repeatable browser simulation scenarios covered approaches, obstacle corridors, retries, returning to a pile, and dumping \\
+End-to-end outdoor collection & The next planned hardware experiment was to count successful pickups, missed piles, and runs stopped by obstacles \\
+\bottomrule
+\end{tabularx}}
+
+
+The phone and browser simulator shared the team’s TypeScript navigation code. The published hardware, perception, and simulator evidence should each be used for the stage it documents. \href{https://matthewsakhno.com/ember-wildfire-rover/}{Validation and next hardware test}
+
+\Needspace{3\baselineskip}\section*{Project materials}
+
+The local meshes document Matthew’s mechanical contribution. The team’s perception and mapping presentation is available through the team submission and Matthew’s case study. Consult the respective project authors about redistribution of team files. \href{https://devpost.com/software/soon-2026}{Team submission}
+
+\begin{center}
+\includegraphics[width=\linewidth]{report-figures/ember-mechanical-layout-en.png}\par
+\small\itshape Ember early integration CAD. Material colors follow the prototype photos.
+\end{center}
+
+
+\Needspace{3\baselineskip}\section*{Source files and CAD}
+
+\href{https://github.com/MatthewSak/ember-wildfire-rover/tree/main/cad}{Editable CAD and print parts}\quad · \quad \href{https://github.com/MatthewSak/ember-wildfire-rover/tree/main/firmware}{ESP32 bench controller and host tests}
+
+\end{document}
