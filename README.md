@@ -44,15 +44,9 @@ The drawing shows the early integration CAD. Material colors follow the prototyp
 
 ## Hardware and control architecture
 
-```mermaid
-flowchart LR
-    Browser["Bench Wi-Fi dashboard"] -->|"Jog commands"| MCU["ESP32 manual controller"]
-    MCU -->|"Wheel PWM"| Wheels["Left and right motor drivers"]
-    Wheels --> Drive["Rover wheels"]
-    MCU -->|"Servo PWM"| Servos["Pan and lift servos"]
-    Servos --> Arm["Bearing-supported aluminium scoop arm"]
-    Phone["Phone on deck mount"] --> Maps["Team perception and navigation"]
-```
+<img src="docs/diagrams/hardware-control-architecture.png" width="634" alt="The Wi-Fi dashboard jogs the ESP32 manual controller. It drives wheel and pan-and-lift servo channels. The deck-mounted phone feeds team perception and navigation.">
+
+[Editable diagram source](docs/diagrams/hardware-control-architecture.mmd)
 
 The dashboard drives the hardware used during bring-up. The phone and navigation software are part of the team system.
 
@@ -60,15 +54,9 @@ The dashboard drives the hardware used during bring-up. The phone and navigation
 
 I wired the wheel drivers and servo supply and wrote controls for the ESP32. A Wi-Fi dashboard let me jog the wheels and arm independently during bring-up. In the manual test firmware, the ESP32 stopped the wheels locally after 500 ms without a fresh command. Sequence numbers let the controller reject a delayed move that was older than a stop it had already received. [Hardware and controls](https://matthewsakhno.com/ember-wildfire-rover/)
 
-```mermaid
-stateDiagram-v2
-    state "Wheels stopped" as stopped
-    state "Wheels under drive control" as drive
-    stopped --> drive: New movement command
-    stopped --> stopped: Delayed move older than last stop
-    drive --> stopped: Stop command
-    drive --> stopped: 500 ms without a fresh command
-```
+<img src="docs/diagrams/wheel-stop-states.png" width="574" alt="Movement commands start wheel drive. A stop command or 500 ms without a fresh command stops it. A delayed move older than the last stop keeps it stopped.">
+
+[Editable diagram source](docs/diagrams/wheel-stop-states.mmd)
 
 ## What we demonstrated
 

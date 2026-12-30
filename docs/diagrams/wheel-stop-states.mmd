@@ -1,0 +1,7 @@
+stateDiagram-v2
+    state "Wheels stopped" as stopped
+    state "Wheels under drive control" as drive
+    stopped --> drive: New movement command
+    stopped --> stopped: Delayed move older than last stop
+    drive --> stopped: Stop command
+    drive --> stopped: 500 ms without a fresh command

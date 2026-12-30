@@ -1,0 +1,7 @@
+flowchart LR
+    Browser["Bench Wi-Fi dashboard"] -->|"Jog commands"| MCU["ESP32 manual controller"]
+    MCU -->|"Wheel PWM"| Wheels["Left and right motor drivers"]
+    Wheels --> Drive["Rover wheels"]
+    MCU -->|"Servo PWM"| Servos["Pan and lift servos"]
+    Servos --> Arm["Bearing-supported aluminium scoop arm"]
+    Phone["Phone on deck mount"] --> Maps["Team perception and navigation"]
